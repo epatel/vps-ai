@@ -1,8 +1,20 @@
 # Setup changelog
 
-Changes to `https://ai.memention.net/setup` and its pattern cards that an existing project may need to act on. Newest first. Read by the setup's refresh mode (entries with a version greater than the project's `.claude/agent-setup.json`) and update mode (all entries, as a checklist).
+Changes to `https://ai.memention.net/setup` and its pattern cards that an existing project may need to act on. Newest first. The setup's refresh mode reads the entries with a version greater than the project's `.claude/agent-setup.json`. Its update mode reads all entries, as a checklist.
 
 Each entry: a version heading, then one item per change with `Affects:` (pattern IDs from the setup's table, `copied:<path>`, or `all`) and `Action:` (what to do in a project that applied it — "none" if the change needs no project edits).
+
+## 2026-11-22.2
+
+### Plain-English pass over the setup and all pattern cards
+- Affects: copied:cards/standing-defaults.md
+- Action: the setup and every pattern card now follow Simplified Technical English (ASD-STE100) style: no semicolons, shorter sentences, active voice. No rule, step or fact changed. Only the copied Standing Defaults card needs project edits. Replace `cards/standing-defaults.md` if its hash still matches the record. Otherwise propose a merge. Record the new hash. Other cards are fetched cold, so a project needs no edits for them.
+
+## 2026-11-22
+
+### Context Cards: the procedure is its own document
+- Affects: context-cards
+- Action: none. `cards-instructions.md` was 189 lines, over the ~150-line limit it sets for cards. Steps 0–5 moved unchanged to `https://ai.memention.net/cards/cards-procedure.md`, which the setup now fetches for this pattern; it opens with a short recap of the card rules so it reads on its own. `cards-instructions.md` keeps the model and the rules for adding or changing a card, and names the procedure's URL. A project that keeps a copy of `cards-instructions.md` in its `cards/` can replace it and index `cards-procedure.md` for bootstrap or restructuring work.
 
 ## 2026-11-14.4
 

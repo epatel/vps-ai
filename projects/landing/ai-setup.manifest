@@ -1,16 +1,17 @@
 # Files in this directory owned by ai-setup (the source for /setup and /cards/*).
 # Edit them there and run `make sync`; edits made here are reported as drift.
 # Verify: cd projects/landing && grep -v '^#' ai-setup.manifest | shasum -a 256 -c
-# source: ai-setup b02d4fe
-558cc25669c2b40ad06629dcade0d39f816256981c1459d860838580121843fc  setup
-821c2d1898c88c8fffd4f33bbf92883fd6ae49b3d2f1f46726c5c3d22d8b0601  cards/cards-instructions.md
+# source: ai-setup 67c933d
+0e11395a92f73ba51db6e8cf87244dddb3ba86f6e279270e75bf1addd648758a  setup
+6428eec21cc558a24039c0e2babb556a535e627d2a965280e9a48f6b7715e22a  cards/cards-instructions.md
+4a8bc838c22a597357d38f4cf96f81501ada7097d19f39e8cc148d6a1ac97e03  cards/cards-procedure.md
 2ba3b25f8e2dafe82d96646e7e1042697a0213b8592ba35bc0afa95db6dc9680  cards/check-agent-docs.py
-a828b36184746c228011889efd2c6caa34e4295ca3ff1cf632bd9d45e6d0a685  cards/code-health.md
-557134563fc46805c4a0a0eb5013a1b1a68ba48cca4ecd017df64dd71413e4e1  cards/feature-first-advanced.md
-427100a7a593052b775ba15509507ad51c3f63046d789a2f2d4c44e6a9eceeda  cards/feature-first-structured.md
-8a814693620241c8c0b58688e70df96f611844d59d853d6364cdd7a07890bd8d  cards/hooks-over-prose.md
-d7888cbae2f3820c4a1d05e497505dab9c95b3f5bbe3d31608d0a0b61ad77352  cards/known-stack.md
-1415a75da3c57b61cba6ab800ae6b9d348ef57c5840859d43648deadfdcb671d  cards/project-plan.md
-daee4dfd4f44c4a1d22187ee16bfacb7643b7f45430b03c1effc66e291a58de2  cards/setup-changelog.md
-8539dbdf33ba63de33d1af1f02f6bbfd53d92178ccfbf26b1a88a20e886f7b8a  cards/standing-defaults.md
-2d3d379ef1e2e31914f7cd7f9b8537c6ec8aaa727a77592e67bb561737255f54  cards/two-tier-claude-md.md
+6c3171a9e9223cc979204b5dfbd46f05c8c685ef799e90e6873f5f3773e0bb10  cards/code-health.md
+5936ece29c3f1be37aa6df96de783f825b57d8e9736635ebd28a0354c5511bd0  cards/feature-first-advanced.md
+9752c9dc99d23471a29522b937ea8c169b76d8208f84db28fae5d22230914afd  cards/feature-first-structured.md
+8c6f895ca9f023268d1010329e732a1534fa21aced4b7b0c5f86f70b177e1037  cards/hooks-over-prose.md
+6bea08b2a59b5c2dd9d269a8c04ebeb7a432562892b650949b37654289c3ee32  cards/known-stack.md
+3181234c321b07f4c05ee82a45957c4b4e003eb95ca16ce87ed4bd45afd55294  cards/project-plan.md
+66c1d313d7b45654d66049601a8f3238dced60c1a6af8d711f71ea5c51766cf6  cards/setup-changelog.md
+74a8265d10ffc9dc9c67df5d8bc3a97cfba86551f77837b8af5bbbc22f1fe571  cards/standing-defaults.md
+8466fa06c8fca11ff86a4492ab494496638b229071708ef9113bee8970c6a492  cards/two-tier-claude-md.md
