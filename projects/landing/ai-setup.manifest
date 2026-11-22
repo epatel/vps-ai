@@ -1,8 +1,9 @@
 # Files in this directory owned by ai-setup (the source for /setup and /cards/*).
 # Edit them there and run `make sync`; edits made here are reported as drift.
 # Verify: cd projects/landing && grep -v '^#' ai-setup.manifest | shasum -a 256 -c
-# source: ai-setup 67c933d
+# source: ai-setup 647f3d0
 0e11395a92f73ba51db6e8cf87244dddb3ba86f6e279270e75bf1addd648758a  setup
+0be1ba530cae5871a3922928d1b22c493502b30aa7ff93086dc9a869a9313722  setup-ast
 6428eec21cc558a24039c0e2babb556a535e627d2a965280e9a48f6b7715e22a  cards/cards-instructions.md
 4a8bc838c22a597357d38f4cf96f81501ada7097d19f39e8cc148d6a1ac97e03  cards/cards-procedure.md
 2ba3b25f8e2dafe82d96646e7e1042697a0213b8592ba35bc0afa95db6dc9680  cards/check-agent-docs.py

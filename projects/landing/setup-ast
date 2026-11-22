@@ -1,0 +1,73 @@
+# Project Setup with ast — ai.memention.net (test version)
+
+Version: test-2026-11-23 · This page is a trial. The released setup is `https://ai.memention.net/setup`.
+
+You are a coding agent. Set up the agent tools and documentation patterns of the project in
+the current directory. This page gets you only as far as the `ast` command. The steps that
+do the setup come from `ast` itself, so they are always current. Do the steps in order. Do
+not make a commit.
+
+`ast` (AI setup tool, `https://github.com/epatel/ai-setup-tool`) copies skills, commands,
+scripts and cards from git repos into the project, and records them in `ast.toml` and
+`ast.lock`. It writes only inside the project directory.
+
+## Step 1 — Check that this is the right place
+
+1. The current directory must be the root of a git repository (`git rev-parse --show-toplevel`).
+   If it is not, stop and ask the user where the project is.
+2. If the project has `.claude/agent-setup.json`, the released setup at `/setup` ran here
+   before. Tell the user. This trial does not migrate that record yet: continue only if the
+   user says so, and do not delete or edit the file.
+
+## Step 2 — Get the `ast` command
+
+1. Run `command -v ast`. If it is found, go to item 4.
+2. `ast` needs `git` and Python 3.11 or newer. It installs at user level, outside the
+   project, with one of these commands. Use the first one whose tool is present:
+
+   ```sh
+   uv tool install git+https://github.com/epatel/ai-setup-tool
+   pipx install git+https://github.com/epatel/ai-setup-tool
+   ```
+
+   If neither `uv` nor `pipx` is present, stop and tell the user. Do not install either
+   one yourself.
+3. Show the user the command and say that it installs `ast` for all projects of this user.
+   Run it only after an explicit yes. Then run `command -v ast` again. If it is still not
+   found, the install directory (usually `~/.local/bin`) is not on `PATH`: tell the user.
+4. Run `ast prompt setup epatel/ast-repo`. The output must contain the heading
+   `## Steps from the org repo`. If it does not, this `ast` is too old. Show the user the
+   upgrade command and run it after a yes:
+
+   ```sh
+   uv tool install --force git+https://github.com/epatel/ai-setup-tool
+   pipx install --force git+https://github.com/epatel/ai-setup-tool
+   ```
+
+## Step 3 — Follow the setup prompt
+
+Follow the full output of `ast prompt setup epatel/ast-repo` as your instructions, from its
+first step to its last. It has two parts:
+
+- the steps that `ast` gives every project: use the org repo, choose a set, install it,
+  settle blocked files
+- **Steps from the org repo**: assess the project, propose the documentation patterns with
+  a recommendation for each, wait for the user to confirm the scope, apply, verify
+
+Some steps there tell you to run `ast prompt <name>` for one pattern. Read each of those
+outputs in full when you get to it, not before.
+
+## Rules for the whole run
+
+- Never use `--force` with a command that writes into the project (`ast select`, `ast add`,
+  `ast sync`, `ast update`). A `blocked` line means a file of the user's is in the way: ask.
+- Never run `sudo`. Give the user the command.
+- The user confirms the scope before you write documentation files.
+- Do not write `.claude/agent-setup.json`. `ast.toml` and `ast.lock` are the record.
+- This is a trial. At the end, tell the user what was unclear, missing or wrong in these
+  instructions or in the prompts, so that they can be fixed.
+
+## Later
+
+- To bring the installed tools up to date: follow `ast prompt update`.
+- To see what is installed and whether a copy changed: `ast status`.
