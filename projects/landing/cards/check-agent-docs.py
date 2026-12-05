@@ -12,7 +12,8 @@ any ERROR was found. Checks:
   - cards do not reference other cards, and stay under ~150 lines
   - per-feature CLAUDE.md files respect the two-tier size limits
   - .claude/agent-setup.json (the setup record), if present, is well-formed,
-    including its optional "tools" entries
+    including its optional "tools" entries. In a project that `ast` manages,
+    ast.lock is the record instead (`ast status` checks it)
 Needs Python 3.9+.
 """
 import hashlib
@@ -254,8 +255,25 @@ def check_skills_release(rec, seen, rel):
         report("ERROR", rel, f"'skills_release' must be a release tag like 'v2026.11.14', got {release!r}")
 
 
+def check_ast_lock(root, path):
+    """In a project that ast manages, ast.lock is the record. `ast status` checks it in full."""
+    try:
+        lock = json.loads((root / "ast.lock").read_text())
+    except (ValueError, UnicodeDecodeError) as e:
+        report("ERROR", "ast.lock", f"not valid JSON ({e}); run `ast status`")
+        return
+    if not isinstance(lock, dict):
+        report("ERROR", "ast.lock", "must be a JSON object; run `ast status`")
+    if path.exists():
+        report("WARN", path.relative_to(root), "ast.lock replaces this older setup record; "
+               "move the project with `ast prompt adopt`, which removes it")
+
+
 def check_record(root):
     path = root / ".claude" / "agent-setup.json"
+    if (root / "ast.lock").exists():
+        check_ast_lock(root, path)
+        return
     rel = path.relative_to(root)
     rec = load_record(path, rel)
     if rec is None:
