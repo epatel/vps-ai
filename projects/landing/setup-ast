@@ -1,6 +1,6 @@
 # Project Setup with ast — ai.memention.net (test version)
 
-Version: test-2026-12-05 · This page is a trial. The released setup is `https://ai.memention.net/setup`.
+Version: test-2026-12-05.2 · This page is a trial. The released setup is `https://ai.memention.net/setup`.
 
 You are a coding agent. Set up the agent tools and documentation patterns of the project in
 the current directory. This page gets you only as far as the `ast` command. The steps that
@@ -26,8 +26,8 @@ scripts and cards from git repos into the project, and records them in `ast.toml
    project, with one of these commands. Use the first one whose tool is present:
 
    ```sh
-   uv tool install git+https://github.com/epatel/ai-setup-tool@v0.2.0
-   pipx install git+https://github.com/epatel/ai-setup-tool@v0.2.0
+   uv tool install git+https://github.com/epatel/ai-setup-tool@v0.2.1
+   pipx install git+https://github.com/epatel/ai-setup-tool@v0.2.1
    ```
 
    If neither `uv` nor `pipx` is present, stop and tell the user. Do not install either
@@ -40,8 +40,8 @@ scripts and cards from git repos into the project, and records them in `ast.toml
    upgrade command and run it after a yes:
 
    ```sh
-   uv tool install --force git+https://github.com/epatel/ai-setup-tool@v0.2.0
-   pipx install --force git+https://github.com/epatel/ai-setup-tool@v0.2.0
+   uv tool install --force git+https://github.com/epatel/ai-setup-tool@v0.2.1
+   pipx install --force git+https://github.com/epatel/ai-setup-tool@v0.2.1
    ```
 
 ## Step 3 — Follow the setup prompt
