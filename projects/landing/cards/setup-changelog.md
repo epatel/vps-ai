@@ -4,6 +4,12 @@ Changes to `https://ai.memention.net/setup` and its pattern cards that an existi
 
 Each entry: a version heading, then one item per change with `Affects:` (pattern IDs from the setup's table, `copied:<path>`, or `all`) and `Action:` (what to do in a project that applied it — "none" if the change needs no project edits).
 
+## 2026-12-05
+
+### New skill: dx-boost
+- Affects: all
+- Action: none required. Agent-skills release `v2026.12.05` adds `dx-boost`. It improves developer experience in short, measured cycles. It asks what hurts, checks a fresh clone, then fixes one pain point with the smallest change. No existing skill changed since `v2026.11.22`. Tell the user that the skill is available, and copy it from `v2026.12.05` only if the user wants it. If you copy it, add `skill:dx-boost` to `applied` and record `"skills_release": "v2026.12.05"`. A project that declines needs no edits.
+
 ## 2026-11-22.2
 
 ### Plain-English pass over the setup and all pattern cards
