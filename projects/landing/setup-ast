@@ -1,6 +1,6 @@
 # Project Setup with ast — ai.memention.net (test version)
 
-Version: test-2026-12-05.4 · This page is a trial. The released setup is `https://ai.memention.net/setup`.
+Version: test-2026-12-06 · This page is a trial. The released setup is `https://ai.memention.net/setup`.
 
 You are a coding agent. Set up the agent tools and documentation patterns of the project in
 the current directory. This page gets you only as far as the `ast` command. The steps that
@@ -27,8 +27,8 @@ scripts and cards from git repos into the project, and records them in `ast.toml
    project, with one of these commands. Use the first one whose tool is present:
 
    ```sh
-   uv tool install git+https://github.com/epatel/ai-setup-tool@v0.3.0
-   pipx install git+https://github.com/epatel/ai-setup-tool@v0.3.0
+   uv tool install git+https://github.com/epatel/ai-setup-tool@v0.4.0
+   pipx install git+https://github.com/epatel/ai-setup-tool@v0.4.0
    ```
 
    If neither `uv` nor `pipx` is present, stop and tell the user. Do not install either
@@ -36,13 +36,13 @@ scripts and cards from git repos into the project, and records them in `ast.toml
 3. Show the user the command and say that it installs `ast` for all projects of this user.
    Run it only after an explicit yes. Then run `command -v ast` again. If it is still not
    found, the install directory (usually `~/.local/bin`) is not on `PATH`: tell the user.
-4. Run `ast --version`. It must be `ast 0.3.0` or newer (compare the numbers, not the
+4. Run `ast --version`. It must be `ast 0.4.0` or newer (compare the numbers, not the
    text). If it is older, this `ast` is too old. Show the user the upgrade command and run
    it after a yes:
 
    ```sh
-   uv tool install --force git+https://github.com/epatel/ai-setup-tool@v0.3.0
-   pipx install --force git+https://github.com/epatel/ai-setup-tool@v0.3.0
+   uv tool install --force git+https://github.com/epatel/ai-setup-tool@v0.4.0
+   pipx install --force git+https://github.com/epatel/ai-setup-tool@v0.4.0
    ```
 
 ## Step 3 — Follow the setup prompt
