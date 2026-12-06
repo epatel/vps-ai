@@ -4,6 +4,16 @@ Changes to `https://ai.memention.net/setup` and its pattern cards that an existi
 
 Each entry: a version heading, then one item per change with `Affects:` (pattern IDs from the setup's table, `copied:<path>`, or `all`) and `Action:` (what to do in a project that applied it — "none" if the change needs no project edits).
 
+## 2026-12-06
+
+### Code Health: exclude the tools that ast installs
+- Affects: code-health
+- Action: in a project that `ast` manages (it has `ast.lock`), add the paths that `ast` installs to `.aihealth.toml`: `[scan] exclude = [".claude/skills/*", ".claude/scripts/*"]`, merged with any excludes already there. Those files are copies from shared repos, so the code-health hooks must not ask for local fixes in them. A project without `ast.lock` needs no edits.
+
+### Agent-docs checker: warns about notes on the older setup
+- Affects: all
+- Action: none required. In a project that `ast` manages, `check-agent-docs.py` now warns when `CLAUDE.md`, `AGENTS.md` or a card that `ast` did not install still names `agent-setup.json`, `skills_release` or `https://ai.memention.net/setup`. Rewrite those lines to point to `ast status` and `ast prompt update`. A record with a non-string tools `form` is now reported as an ERROR instead of stopping the checker.
+
 ## 2026-12-05
 
 ### New skill: dx-boost

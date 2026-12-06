@@ -13,7 +13,8 @@ any ERROR was found. Checks:
   - per-feature CLAUDE.md files respect the two-tier size limits
   - .claude/agent-setup.json (the setup record), if present, is well-formed,
     including its optional "tools" entries. In a project that `ast` manages,
-    ast.lock is the record instead (`ast status` checks it)
+    ast.lock is the record instead (`ast status` checks it), and instruction files
+    that still describe the older setup get a warning
 Needs Python 3.9+.
 """
 import hashlib
@@ -210,6 +211,19 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 RELEASE_RE = re.compile(r"^v\d{4}\.\d{2}\.\d{2}(\.\d+)?$")
 
 
+def matches(pattern):
+    return lambda value: isinstance(value, str) and bool(pattern.match(value))
+
+
+# (key, required, check, error): each key of a tools entry and what makes it well-formed
+TOOL_CHECKS = (
+    ("pattern", True, matches(PATTERN_RE), "'pattern' must be a pattern ID"),
+    ("form", True, lambda value: isinstance(value, str) and value in TOOL_FORMS, f"'form' must be one of {', '.join(sorted(TOOL_FORMS))}"),
+    ("min", False, matches(MIN_RE), "'min' must be a dotted version like '3.11'"),
+    ("pin", False, lambda value: isinstance(value, str) and bool(value), "'pin' must be a non-empty string"),
+)
+
+
 def tool_entry_errors(entry):
     """Why a tools entry is malformed (empty list if it is well-formed)."""
     if not isinstance(entry, dict):
@@ -218,14 +232,9 @@ def tool_entry_errors(entry):
     extra = sorted(set(entry) - TOOL_KEYS)
     if extra:
         errors.append(f"unknown key(s) {', '.join(extra)}; record the form, never machine paths or found versions")
-    if not (isinstance(entry.get("pattern"), str) and PATTERN_RE.match(entry["pattern"])):
-        errors.append("'pattern' must be a pattern ID")
-    if entry.get("form") not in TOOL_FORMS:
-        errors.append(f"'form' must be one of {', '.join(sorted(TOOL_FORMS))}")
-    if "min" in entry and not (isinstance(entry["min"], str) and MIN_RE.match(entry["min"])):
-        errors.append("'min' must be a dotted version like '3.11'")
-    if "pin" in entry and not (isinstance(entry["pin"], str) and entry["pin"]):
-        errors.append("'pin' must be a non-empty string")
+    for key, required, check, error in TOOL_CHECKS:
+        if (required or key in entry) and not check(entry.get(key)):
+            errors.append(error)
     return errors
 
 
@@ -267,6 +276,33 @@ def check_ast_lock(root, path):
     if path.exists():
         report("WARN", path.relative_to(root), "ast.lock replaces this older setup record; "
                "move the project with `ast prompt adopt`, which removes it")
+    if isinstance(lock, dict):
+        check_old_setup_mentions(root, lock)
+
+
+OLD_SETUP_RE = re.compile(r"agent-setup\.json|skills_release|ai\.memention\.net/setup(?!-)")
+
+
+def managed_by_ast(rel, lock):
+    """Is this file one that ast installed (a lock entry's dest, or inside one)?"""
+    tools = lock.get("tools")
+    dests = [e.get("dest", "") for e in tools.values() if isinstance(e, dict)] if isinstance(tools, dict) else []
+    return any(dest and (rel == dest or rel.startswith(dest.rstrip("/") + "/")) for dest in dests)
+
+
+def check_old_setup_mentions(root, lock):
+    """Instruction files that still describe the older setup: after a move to ast, a line
+    about agent-setup.json or about refreshing from ai.memention.net/setup is wrong."""
+    files = [root / name for name in ("CLAUDE.md", "AGENTS.md")] + sorted((root / "cards").glob("*.md"))
+    for md in files:
+        rel = md.relative_to(root).as_posix()
+        if not md.is_file() or managed_by_ast(rel, lock):
+            continue
+        lines = [n for n, line in enumerate(md.read_text(errors="replace").splitlines(), 1) if OLD_SETUP_RE.search(line)]
+        if lines:
+            report("WARN", rel, f"line {', '.join(map(str, lines))} describes the older setup "
+                   "(agent-setup.json, skills_release or ai.memention.net/setup); "
+                   "ast.lock records the tools now: point to `ast status` and `ast prompt update`")
 
 
 def check_record(root):
@@ -288,8 +324,7 @@ def check_record(root):
     check_tools(rec, seen, rel)
 
 
-def main():
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+def run_checks(root):
     if not (root / "CLAUDE.md").exists() and not (root / "AGENTS.md").exists():
         report("WARN", ".", "no CLAUDE.md or AGENTS.md at project root")
     for name in INSTRUCTION_FILES:
@@ -298,6 +333,10 @@ def main():
     check_cards(root)
     check_feature_docs(root)
     check_record(root)
+
+
+def main():
+    run_checks(Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve())
     for level, path, msg in findings:
         print(f"{level:5} {path}: {msg}")
     errors = sum(1 for f in findings if f[0] == "ERROR")

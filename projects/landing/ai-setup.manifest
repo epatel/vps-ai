@@ -1,18 +1,18 @@
 # Files in this directory owned by ai-setup (the source for /setup and /cards/*).
 # Edit them there and run `make sync`; edits made here are reported as drift.
 # Verify: cd projects/landing && grep -v '^#' ai-setup.manifest | shasum -a 256 -c
-# source: ai-setup 88953f2
-74ebfa8ea9e4a5ca0fb7d6b5880651f29dd068e1c0eea77e25ee5e575e75111d  setup
+# source: ai-setup a1d54db
+460125e48ab5163eed2f1d730993c2dd6969c25e298d5d102e0faf697eeaeedf  setup
 9a6493e4566a7d518668306d41b85efe17b62e004eeccdb933e1905c8f461c7e  setup-ast
 6428eec21cc558a24039c0e2babb556a535e627d2a965280e9a48f6b7715e22a  cards/cards-instructions.md
 4a8bc838c22a597357d38f4cf96f81501ada7097d19f39e8cc148d6a1ac97e03  cards/cards-procedure.md
-2eb2a05225c64aaff78409bfb483a470f584df9ed7c233d8f22a04bbba140b59  cards/check-agent-docs.py
-6c3171a9e9223cc979204b5dfbd46f05c8c685ef799e90e6873f5f3773e0bb10  cards/code-health.md
+041f007ccd8396e0d0b24e157593e4a69b291b39b81ca56470ab3fa47cb4f09f  cards/check-agent-docs.py
+44d1a873dd949d350a5e4d4eb5ffca4a7ee3dd4ebbae1182b33c346d67fc4415  cards/code-health.md
 5936ece29c3f1be37aa6df96de783f825b57d8e9736635ebd28a0354c5511bd0  cards/feature-first-advanced.md
 9752c9dc99d23471a29522b937ea8c169b76d8208f84db28fae5d22230914afd  cards/feature-first-structured.md
 8c6f895ca9f023268d1010329e732a1534fa21aced4b7b0c5f86f70b177e1037  cards/hooks-over-prose.md
 6bea08b2a59b5c2dd9d269a8c04ebeb7a432562892b650949b37654289c3ee32  cards/known-stack.md
 3181234c321b07f4c05ee82a45957c4b4e003eb95ca16ce87ed4bd45afd55294  cards/project-plan.md
-16b50f0b784729bedf3749002c2935fe703f96edfe50fe76e2bcbd1ae65081d7  cards/setup-changelog.md
+e131d0c29fa791136bcb47731b6e5a50c3236359413643340076e9a80b974568  cards/setup-changelog.md
 74a8265d10ffc9dc9c67df5d8bc3a97cfba86551f77837b8af5bbbc22f1fe571  cards/standing-defaults.md
 8466fa06c8fca11ff86a4492ab494496638b229071708ef9113bee8970c6a492  cards/two-tier-claude-md.md
