@@ -4,6 +4,12 @@ Changes to `https://ai.memention.net/setup` and its pattern cards that an existi
 
 Each entry: a version heading, then one item per change with `Affects:` (pattern IDs from the setup's table, `copied:<path>`, or `all`) and `Action:` (what to do in a project that applied it — "none" if the change needs no project edits).
 
+## 2026-12-06.2
+
+### Code Health and Known Stack: clearer steps for new projects
+- Affects: code-health, known-stack
+- Action: none. Code Health now says that a new file has no earlier version, so the hooks report each smell in it, with or without commits. The hook check in step 9 expects no output only for a committed, unchanged file. It never puts aihealth in runtime requirements, and the user's yes to the pattern covers its config edits (ask again only before changing an existing entry). Known Stack writes no cards when Context Cards is not in scope.
+
 ## 2026-12-06
 
 ### Code Health: exclude the tools that ast installs

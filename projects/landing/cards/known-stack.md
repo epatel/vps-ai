@@ -62,7 +62,7 @@ The specialized cards gave the quality gains: a parameterized-filter rule used o
 
 ## When to apply
 
-Any project built mostly from mainstream frameworks and patterns used in their standard way. Apply it before the Context Cards procedure. That procedure then changes in three ways:
+Any project built mostly from mainstream frameworks and patterns used in their standard way. When Context Cards is also in scope, apply this pattern first. If Context Cards is not in scope, write no cards for this pattern. When it is, that procedure changes in three ways:
 
 - It skips the architecture card when the architecture is a textbook instance of the named stack.
 - It writes no domain cards for layers that the Known stack lines cover.

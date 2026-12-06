@@ -49,6 +49,7 @@ The install doc in the aihealth repo is the source of truth for exact commands a
 3. **Install where the user chose.** For the default, create the venv if the project has none, using the 3.11+ interpreter (`python3.12 -m venv .venv`). Then run `.venv/bin/pip install "git+https://github.com/epatel/ai-health@<SHA>"` and check that `.venv/bin/aihealth --version` reports the tag's version. Make sure `.venv/` (or `.venv-tools/`) is in `.gitignore`. Show each command before running it. If the user skipped aihealth or the interpreter, stop here. In that case, code-health is declined. Make no file changes for it. Record `code-health` under `declined` with no `tools` entry, and tell the user they can ask for it later.
 4. **Commit the pin.** You do not commit the venv, so the pin must live in a file that you commit.
    - A Python project with a dev requirements file or dev extras, using the project `.venv/`, adds `aihealth @ git+https://github.com/epatel/ai-health@<SHA>  # <tag>` there.
+   - Never add aihealth to the runtime requirements (`requirements.txt`, `[project] dependencies`): it would install with the app. A Python project without dev requirements puts the install command in `CLAUDE.md`, like any other project. Create a `requirements-dev.txt` only if the user asks for one.
    - Any other project puts the exact install command in the CLAUDE.md section (step 7).
    - Record the tool in the setup record: `"aihealth": {"pattern": "code-health", "min": "<the tag's version, e.g. 0.3.1>", "pin": "<SHA>", "form": "<project-venv|tool-venv|user|existing>"}`.
 5. **`.mcp.json`** at the repo root: add the `aihealth` server with `"command": ".venv/bin/aihealth", "args": ["mcp"]`. Use `.venv-tools/bin/aihealth` for the tool venv, and `"aihealth"` for the global form. Merge with existing servers. Never replace the file. Project MCP servers need each person's approval the first time Claude Code sees them.
@@ -59,14 +60,15 @@ The install doc in the aihealth repo is the source of truth for exact commands a
    ```bash
    echo "{\"cwd\":\"$PWD\",\"tool_input\":{\"file_path\":\"$PWD/<a supported file>\"}}" | .venv/bin/aihealth hook post-edit; echo "exit=$?"
    ```
-   Expect no output and `exit=0`.
+   Expect no output and `exit=0` for a file that is committed and has no uncommitted changes. In a repo with no commits yet, every file is new: pick a small, clean file, or expect findings for the smells in the file (see Rules of thumb).
 
-Show each file change before making it. Do not commit unless asked.
+The user's yes to this pattern and to the install location covers steps 4 to 8. Show each file change as you make it. Ask again only before you change or remove an entry that is already there (an MCP server, a hook, a requirement). Do not commit unless asked.
 
 ## Rules of thumb
 
 - **Feedback, not a gate.** The hooks give the agent information and one extra turn. They never block an edit. A regression the change needs (a new parser that is complex by nature) is fine once the agent says why.
 - **Judge the delta, not the score.** A legacy project scoring 4 is not a problem to fix in this setup. The point is that each change leaves the code it touches no worse.
+- **New code starts clean.** A new file has no earlier version, so the hooks report each smell in it as new, with or without commits. In a new project that is all the code the session writes. This is intended: fix the smells, or say why one is needed. The hooks get quieter as the code is committed, because then only changes count.
 - **Upgrade on purpose.** Moving the pin to a newer release (resolve its commit as in step 1) can change scores. Save a scan before and after (`--save`). `aihealth history` marks the version change, so a jump in the trend has an explanation. Update the pin in the same commit.
 - **The installed version is what runs.** The hooks and MCP server use whatever is in `.venv/`. Check `.venv/bin/aihealth --version` against the pin at each setup refresh. An old install silently skips languages that later releases added.
 - **Dependency clash → separate tool venv.** aihealth pins tree-sitter, mcp, fastapi and uvicorn ranges. If they clash with a Python project's own pins, offer `.venv-tools/` first: it stays in the project and is gitignored. The install doc's **For a project** form (a global install, `"command": "aihealth"`, `command -v` guarded hooks) is an option only when the user chooses it, or already has a suitable global copy. Hooks for one form do nothing for another, so the whole team uses the same form, and the setup record's `form` says which.
