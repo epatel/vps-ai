@@ -1,8 +1,8 @@
 # Files in this directory owned by ai-setup (the source for /setup and /cards/*).
 # Edit them there and run `make sync`; edits made here are reported as drift.
 # Verify: cd projects/landing && grep -v '^#' ai-setup.manifest | shasum -a 256 -c
-# source: ai-setup 5f95983
-727c9ecd9de8efbad4ddcba9baee0ff9d586c41f36ecc3084e49ca7df26ffea1  setup
+# source: ai-setup 248deba
+0c8ff3744e66e32b61f2dc3bf2a931b7a44851b28f2152fa3184834ab03a6607  setup
 c2e1162f3de896cf705ddbb0a59357eba29b212e3722bb9ae5823b81f89dc9b1  setup-ast
 6428eec21cc558a24039c0e2babb556a535e627d2a965280e9a48f6b7715e22a  cards/cards-instructions.md
 4a8bc838c22a597357d38f4cf96f81501ada7097d19f39e8cc148d6a1ac97e03  cards/cards-procedure.md
@@ -13,6 +13,6 @@ ad767dbc7e5d2c1a68bec8ea601c0a68106f4484b89fdef0087c715e47c48657  cards/code-hea
 8c6f895ca9f023268d1010329e732a1534fa21aced4b7b0c5f86f70b177e1037  cards/hooks-over-prose.md
 724da2e8546eaa0126fab696280d919af640f0769c5a61153a0acc238fe013f9  cards/known-stack.md
 3181234c321b07f4c05ee82a45957c4b4e003eb95ca16ce87ed4bd45afd55294  cards/project-plan.md
-28ca2ea5dbcd76f596738be7e068d31098d0bca3d77c138c51d0c51e5009f76c  cards/setup-changelog.md
-74a8265d10ffc9dc9c67df5d8bc3a97cfba86551f77837b8af5bbbc22f1fe571  cards/standing-defaults.md
+d4b670263c67c08afad6fc8872ffc79df024ff9f1510a7319f177e4c408b52b1  cards/setup-changelog.md
+166c56c342026e9c20c72f7ef23db5ccc4b15fc143f25106e21f54656a5d1665  cards/standing-defaults.md
 8466fa06c8fca11ff86a4492ab494496638b229071708ef9113bee8970c6a492  cards/two-tier-claude-md.md

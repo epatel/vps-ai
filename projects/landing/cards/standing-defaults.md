@@ -16,23 +16,13 @@ re-deciding per project.
 
 ### Python: always use a virtual environment
 
-Never install project dependencies into the system or user Python. Create a
-venv at the project root and use it for every command.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+Never install project dependencies into the system or user Python. Use a
+`.venv/` at the project root for every command.
 
 - Commit `requirements.txt` (or `pyproject.toml`). Gitignore `.venv/`.
-- In scripts and systemd units, call the interpreter by path
-  (`.venv/bin/python`) rather than relying on an activated shell.
-- If a tool must be available system-wide, that is a deliberate,
-  documented exception — not the default.
-
-Why: dependency sets differ per project and drift over time. A venv makes the
-set explicit, reproducible on another machine, and disposable when it breaks.
+- In scripts and systemd units, call `.venv/bin/python` by path. Do not rely on
+  an activated shell.
+- A system-wide install is a deliberate, documented exception.
 
 ### Databases: always ship a migration path
 
@@ -98,7 +88,6 @@ data or to hand-edit production. You discover both problems at the worst moment.
 
 ## When to apply
 
-When the project runs Python or persists data, copy this card into the
-project's `cards/` directory and index it from `CLAUDE.md`. It is a standing
-default, not a task. Adding it needs no code changes, except to make an
+This card applies when the project runs Python or persists data. It is a
+standing default, not a task. It needs no code changes, except to make an
 existing project follow it.

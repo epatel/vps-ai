@@ -4,6 +4,12 @@ Changes to `https://ai.memention.net/setup` and its pattern cards that an existi
 
 Each entry: a version heading, then one item per change with `Affects:` (pattern IDs from the setup's table, `copied:<path>`, or `all`) and `Action:` (what to do in a project that applied it — "none" if the change needs no project edits).
 
+## 2026-12-13
+
+### Standing Defaults: shorter venv section, no copy instructions
+- Affects: copied:cards/standing-defaults.md
+- Action: the card no longer explains how to create a venv or how to copy and index the card itself. The setup and `ast` do the copying. No rule changed. Replace `cards/standing-defaults.md` if its hash still matches the record. Otherwise propose a merge. Record the new hash. In a project that `ast` manages (it has `ast.lock`), run `ast update` instead.
+
 ## 2026-12-06.2
 
 ### Code Health and Known Stack: clearer steps for new projects
