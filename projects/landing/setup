@@ -1,6 +1,6 @@
 # Project Setup — ai.memention.net
 
-Version: 2026-12-13 · Changelog: `https://ai.memention.net/cards/setup-changelog.md`
+Version: 2026-12-25 · Changelog: `https://ai.memention.net/cards/setup-changelog.md`
 
 You are setting up a project with structured AI-agent documentation patterns.
 Follow the steps below in order. Reading this file again in a project that already
@@ -62,6 +62,8 @@ Based on what you found, present the user with a scoping summary and ask which p
 | **Two-Tier CLAUDE.md** (`two-tier`) | Splits per-feature CLAUDE.md into a slim always-loaded overview + on-demand full contract | Projects using feature-first architecture with 3+ node features | `https://ai.memention.net/cards/two-tier-claude-md.md` |
 | **Shared Project Plan** (`project-plan`) | A single `project-plan.md` holding the goal + live state that every spawned agent reads first and updates, so independent agents share one objective | Work fanned out across subagents, worktrees, or issue-driven autonomous runs | `https://ai.memention.net/cards/project-plan.md` |
 | **Standing Defaults** (`standing-defaults`) | Decisions made once and not re-litigated per project: always use a Python venv, always ship a dependency-free database migration path | Any project that runs Python or persists data | `https://ai.memention.net/cards/standing-defaults.md` |
+| **API Contracts** ⚗️ (`api-contracts`) | One definition file per API or data format, generated code and shared example messages for every language, and version rules for sides that are released separately | Projects where two separately built programs exchange data (HTTP, RPC, USB or serial, files) and the project controls at least one side | `https://ai.memention.net/cards/api-contracts.md` |
+| **Project Lifecycle** ⚗️ (`project-lifecycle`) | Records the project's stage (Planning, Building, Running) as a short section in CLAUDE.md, so agents know what matters now: data is disposable while Building, and backups and migrations start with Running | Projects that store data or will have users, most of all new ones | `https://ai.memention.net/cards/project-lifecycle.md` |
 | **Hooks Over Prose** (`hooks-over-prose`) | Moves mechanical "always/never" rules out of CLAUDE.md into `.claude/settings.json` permissions and hooks, so the harness enforces them | Projects whose instruction files contain rules a script could check (protected paths, formatting, forbidden commands) | `https://ai.memention.net/cards/hooks-over-prose.md` |
 | **Code Health Feedback** ⚗️ (`code-health`) | Uses or installs (after asking where — default: the project's venv) the aihealth code-health tool, pinned to a release, and wires it into Claude Code: hooks report new or worsened smells after each edit and before the agent finishes, plus an MCP server for on-demand checks | Projects where agents regularly change code in Python, Dart, Swift, Rust, Go, TS/JS, C-family, shell, Make or CMake | `https://ai.memention.net/cards/code-health.md` |
 | **Agent Skills** (`skill:<name>` per copied skill, `plugin:<name>@anthropic-agent-skills` per plugin) | Installs reusable Claude Code skills for the project: copied into `.claude/skills/`, or enabled as plugins from Anthropic's official skills marketplace | Any project that benefits from shared, reusable skills (refactoring, planning, discovery, document creation, frontend design, MCP servers, etc.) | `https://github.com/epatel/agent-skills/` and `https://github.com/anthropics/skills` |
@@ -110,6 +112,18 @@ For each pattern the user selected, fetch its URL and follow the instructions in
 - Copy the card into the project's `cards/` directory, and add an index entry to `CLAUDE.md`. List it under `copied` in the setup record, with its SHA-256
 - Check the project against it: no dependency installs outside a venv, and a schema-version + ordered-migrations path wherever the project persists data
 - Report any gaps that you find. Do not change code unless the user asks
+
+**API Contracts** (`api-contracts.md`) — ⚗️ *Experimental*:
+- Recommend it only when two separately built programs exchange data. Show the user which programs and which format. If there are none, recommend declining
+- Copy the card into the project's `cards/` directory, and add an index entry to `CLAUDE.md`. List it under `copied` in the setup record, with its SHA-256
+- Find where each format is defined today, and check it against the card. Apply the version rules only to sides that are released separately
+- Report any gaps that you find. Do not change code or formats unless the user asks
+
+**Project Lifecycle** (`project-lifecycle.md`) — ⚗️ *Experimental*:
+- Propose a stage with your reason, and let the user decide. If the project has real users or data that cannot be recreated, propose Running, whatever the version number is
+- Copy the card into the project's `cards/` directory, and add an index entry to `CLAUDE.md` with the condition "changing the project's stage (planning, building, running)". List it under `copied` in the setup record, with its SHA-256
+- Copy only the block for the chosen stage into `CLAUDE.md`, and fill it in. Do not import the card with `@`
+- If the stage is Running, go through the card's checklist and report the gaps. Do not change code or data unless the user asks
 
 **Shared Project Plan** (`project-plan.md`):
 - Create `project-plan.md` at the repo root with Goal, Non-goals, Milestones, Decisions, Current state, and Open questions sections
@@ -271,7 +285,7 @@ Every run ends by writing `.claude/agent-setup.json`. Commit it with the project
 - `version` — the `Version:` at the top of this file when it was last applied. Versions are `YYYY-MM-DD`, with `.2`, `.3`… for later releases the same day. Compare the date first, then the number after the dot as a number. No suffix counts as 1. So `2026-11-13.10` is newer than `2026-11-13.2`, which is newer than `2026-11-13`. Do not compare them as plain strings. Refresh mode takes the changelog entries with a greater version.
 - `updated` — the date of the last run (any mode).
 - `applied` / `declined` — pattern IDs from the Step 2 table (`skill:<name>` and `plugin:<name>@<marketplace>` for Agent Skills). A pattern the user was not asked about is in neither.
-- `copied` — files copied verbatim from a pattern into the project. Today this is only the Standing Defaults card. Each key is a project path. Each value has the pattern ID and the SHA-256 of the file as it was copied (`shasum -a 256`). In refresh mode, if the file's current hash still matches, it is unedited: show the diff to the new source and replace it. If the hash differs, the project edited it: propose a merge instead. Record the new hash after either.
+- `copied` — files copied verbatim from a pattern into the project. Today these are the Standing Defaults, API Contracts and Project Lifecycle cards. Each key is a project path. Each value has the pattern ID and the SHA-256 of the file as it was copied (`shasum -a 256`). In refresh mode, if the file's current hash still matches, it is unedited: show the diff to the new source and replace it. If the hash differs, the project edited it: propose a merge instead. Record the new hash after either.
 - `skills_release` — the `epatel/agent-skills` release tag the copied skills (`skill:<name>` in `applied`) came from. Present when any such skill is applied. In refresh mode, compare it with the latest tag. When a newer release exists, the changelog items since the record's `version` say which skills to copy again. Copy them from that release and update this field.
 - `tools` — optional. One entry per tool a pattern or skill needs, keyed by tool name, written by *Installing tools*:
   - `pattern`: the pattern ID that needs the tool.
