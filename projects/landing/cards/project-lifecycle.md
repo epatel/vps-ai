@@ -18,14 +18,44 @@ card. Every session then knows the rules, and nobody reads this card again until
 | Question | What do we make, and why? | Does it work? | Does it keep working? |
 | Typical version | none | 0.x | 1.0 and later |
 | Data | none | disposable | real, never lost |
-| Schema change | not relevant | change it and recreate the database | migration |
+| Schema change | not relevant | recreate the database, or convert it once by hand | one migration per deployment |
 | Breaking change | free | free, fix all callers in the same change | needs the user's yes and a new version |
 | Backups | no | no | yes, with a tested restore |
 | Tests | no | core logic | core logic, each fixed bug, each migration |
 | Deploy | no | any way that works | repeatable, with a way back |
 
-**The data decides, not the version number.** If somebody would miss the data, the project is Running, also at version
-0.3. If different parts are in different stages, put a stage section in the `CLAUDE.md` of each part.
+**Users and data decide, not the version number.** If people depend on the project, or somebody would miss the data, it is
+Running, also at version 0.3. If different parts are in different stages, put a stage section in the `CLAUDE.md` of each part.
+
+## Schema changes while Building
+
+A migration is for databases that you cannot reach or recreate. While Building there are none, so a migration is code,
+a version number and tests for an upgrade that never happens. Do this instead:
+
+1. Change the schema where it is defined, so that a new database is correct from the start.
+2. Recreate the development database. If its data is worth keeping, copy the database first, and then convert it once: an
+   `ALTER TABLE` by hand or a throwaway script.
+3. Check the result, and delete the script. Do not commit it, and do not give it a version number.
+
+If the project already has migrations, add no new ones. Fold them into one current schema only when the user agrees and
+no database still needs them.
+
+## Schema changes while Running: one migration per deployment
+
+The live database only goes from one deployed schema to the next. It never sees the steps that you tried in between, so
+do not ship them.
+
+1. While you develop, change the local database freely, as in Building.
+2. Before you deploy, consolidate: write one migration from the schema that is live now to the new one. Remove the steps
+   in between.
+3. Test that migration on a copy of the live database, or on a database with the deployed schema. The result must have
+   the same schema as a new database.
+4. Recreate your local database. It already has the changes, so the new migration would fail on it. To keep its data, set
+   its schema version by hand instead.
+5. After it is deployed, never edit it. The next change is a new migration.
+
+If several installations run different versions, each released version counts as deployed. Keep one migration for each
+step between releases.
 
 ## Rules in every stage
 
@@ -65,8 +95,10 @@ Only the user decides the stage. An agent can propose a change, but never makes 
 ## Project stage: Building, before 1.0 (since <YYYY-MM-DD>)
 
 - Focus: get the core working from end to end, and learn from it. Prefer simple code that is easy to change.
-- Development data is disposable. Change the schema directly and recreate the database. Write no migrations, also if
-  another card asks for them. Say what you wipe before you do it.
+- Development data is disposable. Change the schema where it is defined and recreate the database. Say what you wipe
+  before you do it.
+- Write no migrations and use no schema version numbers for this, also if another card asks for them. To keep some data,
+  copy the database, convert it once with a throwaway command or script, and do not commit the script.
 - Keep this data anyway: <what to keep, or "nothing">
 - Break APIs, formats and config freely. Update all callers in the same change. Keep no compatibility code.
 - Test the core logic. Keep one command that sets up and starts the project from nothing.
@@ -82,7 +114,8 @@ Only the user decides the stage. An agent can propose a change, but never makes 
 
 - Focus: keep it working for its users. Prefer small changes that can be undone.
 - Data is real. Never wipe, reset or recreate the live database. Ask before any command that deletes or rewrites data.
-- Every schema change is a migration. Test it on a copy, and make a backup before it runs live.
+- Change the local database freely while you develop. Before a deployment, consolidate all schema changes since the last
+  one into one migration. Test it on a copy, and make a backup before it runs live. Never edit a deployed migration.
 - Backups: <where, how often, how to restore>
 - Breaking changes to APIs, formats or config need the user's yes and a new version.
 - Deploy: <command>. Go back: <command>
@@ -110,6 +143,10 @@ This is where the postponed work comes due. Go through it with the user. The use
 
 A small tool without stored data or a server needs only a few of these. Skip what cannot apply.
 
+If the program runs on the users' own devices (desktop, phone, firmware), the live data is there, and you cannot back it
+up or repair it. Then read "backups" as "an upgrade never loses the user's data", tested from each released version. Read
+"go back" as "a fixed release can be sent out quickly". Change those lines in the block to match.
+
 ## Going back
 
 A project can go from Running to Building only when no real data or users are left, or when they stay on a separate
@@ -118,8 +155,10 @@ directory, with its own database. The old one stays Running.
 
 ## With other cards
 
-- **Standing Defaults** asks for a migration path from the first table. In Building, the stage section wins, and the
-  migration path waits for the checklist. The rule about Python virtual environments applies in every stage.
+- **Standing Defaults** asks for a migration path from the first table. In Building, the stage section wins: schema
+  changes are done once, by hand, and the migration path waits for the checklist. In Running, its rule "never edit a
+  migration that has already run anywhere" counts from the deployment: a migration that ran only on a development database
+  can still be consolidated. The rule about Python virtual environments applies in every stage.
 - **API Contracts** has version rules for sides that are released separately. They start when a version is released to
   somebody outside the project. One definition per format is useful from the start.
 - **Shared Project Plan** says what is being worked on now. The stage says how careful to be. Keep the stage in

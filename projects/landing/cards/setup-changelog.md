@@ -4,6 +4,12 @@ Changes to `https://ai.memention.net/setup` and its pattern cards that an existi
 
 Each entry: a version heading, then one item per change with `Affects:` (pattern IDs from the setup's table, `copied:<path>`, or `all`) and `Action:` (what to do in a project that applied it — "none" if the change needs no project edits).
 
+## 2026-12-26
+
+### Project Lifecycle: one-time schema changes while Building, one migration per deployment
+- Affects: project-lifecycle, copied:cards/project-lifecycle.md
+- Action: replace `cards/project-lifecycle.md` if its hash still matches the record. Otherwise propose a merge. Record the new hash. In a project that `ast` manages (it has `ast.lock`), run `ast update` instead. If the `## Project stage` section in `CLAUDE.md` says Building, propose the new lines about schema changes: recreate the database or convert it once by hand, with no migration and no version number. If it says Running, propose the new line about consolidating schema changes into one migration per deployment. Keep the values that the project filled in. The card now also says that users decide the stage, not only data, and what the Running rules mean for programs on the users' own devices.
+
 ## 2026-12-25
 
 ### New pattern: Project Lifecycle
