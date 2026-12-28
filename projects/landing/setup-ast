@@ -27,8 +27,8 @@ scripts and cards from git repos into the project, and records them in `ast.toml
    project, with one of these commands. Use the first one whose tool is present:
 
    ```sh
-   uv tool install git+https://github.com/epatel/ai-setup-tool@v0.4.0
-   pipx install git+https://github.com/epatel/ai-setup-tool@v0.4.0
+   uv tool install git+https://github.com/epatel/ai-setup-tool@v0.5.0
+   pipx install git+https://github.com/epatel/ai-setup-tool@v0.5.0
    ```
 
    If neither `uv` nor `pipx` is present, stop and tell the user. Do not install either
@@ -41,8 +41,8 @@ scripts and cards from git repos into the project, and records them in `ast.toml
    it after a yes:
 
    ```sh
-   uv tool install --force git+https://github.com/epatel/ai-setup-tool@v0.4.0
-   pipx install --force git+https://github.com/epatel/ai-setup-tool@v0.4.0
+   uv tool install --force git+https://github.com/epatel/ai-setup-tool@v0.5.0
+   pipx install --force git+https://github.com/epatel/ai-setup-tool@v0.5.0
    ```
 
 ## Step 3 — Follow the setup prompt
